@@ -1,125 +1,116 @@
 import streamlit as st
 
+# ---------------------- PAGE CONFIG ----------------------
 st.set_page_config(
     page_title="Smart Waste Management System",
-    page_icon="♻",
+    page_icon="♻️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# ---------------- CSS ---------------- #
-
+# ---------------------- CUSTOM CSS (FIXED SIDEBAR ICON) ----------------------
 st.markdown("""
 <style>
-
-.stApp{
-background:linear-gradient(135deg,#0F2027,#203A43,#2C5364);
+/* Make the background transparent to preserve the native navigation toggle button */
+div[data-testid="stHeader"] {
+    background-color: rgba(0, 0, 0, 0);
 }
 
-[data-testid="stSidebar"]{
-background:rgba(255,255,255,0.08);
-backdrop-filter:blur(15px);
+.main-title {
+    text-align: center;
+    color: #2E8B57;
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 5px;
 }
 
-[data-testid="stSidebar"] *{
-color:white;
+.sub-title {
+    text-align: center;
+    color: gray;
+    font-size: 20px;
+    margin-bottom: 25px;
 }
-
-#MainMenu{visibility:hidden;}
-footer{visibility:hidden;}
-header{visibility:hidden;}
-
-.title{
-text-align:center;
-font-size:50px;
-font-weight:bold;
-color:white;
-}
-
-.subtitle{
-text-align:center;
-font-size:24px;
-color:#dddddd;
-}
-
-.card{
-background:rgba(255,255,255,0.12);
-padding:20px;
-border-radius:15px;
-text-align:center;
-color:white;
-box-shadow:0px 5px 15px rgba(0,0,0,0.3);
-}
-
 </style>
 """, unsafe_allow_html=True)
 
-# ---------------- HOME ---------------- #
-
-st.markdown("<h1 class='title'>♻ Smart Waste Management System</h1>", unsafe_allow_html=True)
-
+# ---------------------- HEADER ----------------------
 st.markdown(
-"<p class='subtitle'>Cleaner Cities Through Smart Waste Management</p>",
-unsafe_allow_html=True
+    "<h1 class='main-title'>♻ Smart Waste Management System</h1>",
+    unsafe_allow_html=True
 )
 
-st.write("")
+st.markdown(
+    "<p class='sub-title'>Waste Collection & Route Optimization</p>",
+    unsafe_allow_html=True
+)
 
-col1,col2,col3,col4=st.columns(4)
+st.divider()
+
+# ---------------------- INTRODUCTION ----------------------
+col1, col2 = st.columns([2,1])
 
 with col1:
-    st.markdown("""
-<div class="card">
-<h2>150</h2>
-<p>Total Bins</p>
-</div>
-""",unsafe_allow_html=True)
+    st.header("Welcome")
+    st.write("""
+The Smart Waste Management System helps municipalities and organizations
+manage waste efficiently using Data Analytics.
+
+The application includes:
+• Upload Waste Dataset
+• Dashboard
+• Waste Prediction
+• Route Optimization
+• Analytics
+""")
 
 with col2:
-    st.markdown("""
-<div class="card">
-<h2>12</h2>
-<p>Collection Trucks</p>
-</div>
-""",unsafe_allow_html=True)
+    st.info("""
+### Navigation
 
-with col3:
-    st.markdown("""
-<div class="card">
-<h2>8</h2>
-<p>Overflow Alerts</p>
-</div>
-""",unsafe_allow_html=True)
+Use the sidebar links on the left to navigate between modules.
+""")
 
-with col4:
-    st.markdown("""
-<div class="card">
-<h2>28 Tons</h2>
-<p>Waste Collected</p>
-</div>
-""",unsafe_allow_html=True)
+st.divider()
 
-st.write("")
+# ---------------------- MODULES ----------------------
+st.header("Available Modules")
+c1, c2 = st.columns(2)
 
-st.header("Project Overview")
+with c1:
+    st.success("📂 Upload Dataset")
+    st.write("Upload CSV datasets for waste analysis.")
 
+    st.success("📊 Dashboard")
+    st.write("View charts and statistics.")
+
+    st.success("🤖 Waste Prediction")
+    st.write("Predict waste generation using Machine Learning.")
+
+with c2:
+    st.success("🚛 Route Optimization")
+    st.write("Find the best waste collection routes.")
+
+    st.success("📈 Analytics")
+    st.write("Generate reports and insights.")
+
+    st.success("♻ Smart Waste Management")
+    st.write("Improve operational efficiency.")
+
+st.divider()
+
+st.header("Project Workflow")
 st.write("""
-The Smart Waste Management System improves waste collection by
-predicting waste generation, identifying overflowing bins,
-optimizing collection routes and supporting efficient
-resource allocation using machine learning algorithms.
+1️⃣ Upload Dataset
+⬇
+2️⃣ Explore Dashboard
+⬇
+3️⃣ Predict Waste Generation
+⬇
+4️⃣ Optimize Collection Route
+⬇
+5️⃣ Analyze Results
 """)
 
-st.header("Machine Learning Algorithms Used")
-
-st.markdown("""
-- Linear Regression
-- Logistic Regression
-- K-Nearest Neighbors (KNN)
-- Decision Tree
-- Random Forest
-- K-Means Clustering
-- Principal Component Analysis (PCA)
-""")
-
-st.success("Welcome to the Smart Waste Management Dashboard.")
+st.divider()
+st.success("✅ Use the sidebar to navigate between all project pages.")
+st.caption("Developed using Python, Streamlit, Machine Learning & Data Analytics")
